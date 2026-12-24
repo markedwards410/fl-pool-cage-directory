@@ -1,0 +1,868 @@
+{
+  "last_verified": "December 24, 2026",
+  "listings": [
+    {
+      "name": "Tampa Screens & Aluminum",
+      "url": "https://www.tampascreens.com/",
+      "city": "Tampa",
+      "county": "hillsborough",
+      "also": [
+        "pasco",
+        "pinellas",
+        "manatee",
+        "sarasota"
+      ],
+      "phone": "(813) 960-7064",
+      "license": "CBC1262461",
+      "services": [
+        "Pool enclosures",
+        "Lanais",
+        "Rescreening",
+        "Glass rooms"
+      ],
+      "summary": "Family-owned Tampa aluminum and screen enclosure company, established 1989, that designs and installs custom pool enclosures and lanais and offers rescreening services.",
+      "source": "https://www.tampascreens.com/"
+    },
+    {
+      "name": "Tampa Pool Screen Repair",
+      "url": "https://tampapoolscreenrepair.net/",
+      "city": "Tampa",
+      "county": "hillsborough",
+      "also": [
+        "pasco"
+      ],
+      "phone": "813-565-3194",
+      "services": [
+        "Pool cage rescreening",
+        "Screen enclosure repair",
+        "Panel replacement"
+      ],
+      "summary": "Pool enclosure specialist covering Tampa, Hillsborough County, and south Pasco; says it works on enclosures only and offers a free on-site panel count.",
+      "source": "https://tampapoolscreenrepair.net/"
+    },
+    {
+      "name": "Lily Luxe Rescreen",
+      "url": "https://www.lilyluxerescreen.com/",
+      "city": "Lutz",
+      "county": "hillsborough",
+      "also": [
+        "pasco",
+        "pinellas",
+        "manatee",
+        "sarasota"
+      ],
+      "phone": "813-447-0431",
+      "license": "SCC131154765",
+      "services": [
+        "Pool cage rescreening",
+        "Screen repair",
+        "Pool cage painting",
+        "New enclosures"
+      ],
+      "summary": "Woman-owned Tampa Bay rescreening company serving greater Tampa and Sarasota, from Land O' Lakes south to Sarasota, including Bradenton and Lakewood Ranch.",
+      "source": "https://www.lilyluxerescreen.com/"
+    },
+    {
+      "name": "Rescreening 4 Less",
+      "url": "https://rescreening4less.com/",
+      "city": "Largo",
+      "county": "pinellas",
+      "phone": "(727) 768-5850",
+      "services": [
+        "Pool cage rescreening",
+        "Lanai rescreening",
+        "Painting",
+        "Restoration"
+      ],
+      "summary": "Local family crew offering pool cage and lanai rescreening, painting, and restoration across Pinellas County and Tampa Bay.",
+      "source": "https://rescreening4less.com/"
+    },
+    {
+      "name": "Screen Team",
+      "url": "https://screenteamllc.com/",
+      "city": "New Port Richey",
+      "county": "pasco",
+      "also": [
+        "pinellas",
+        "hillsborough"
+      ],
+      "phone": "(727) 386-6562",
+      "services": [
+        "Pool cage rescreening",
+        "Lanai rescreening",
+        "Screen repair"
+      ],
+      "summary": "Based in New Port Richey and serving Pinellas, Pasco, and Hillsborough counties within roughly 50 miles, including St. Pete, Clearwater, Tampa, and Largo.",
+      "source": "https://screenteamllc.com/"
+    },
+    {
+      "name": "Screening Dunrite",
+      "url": "https://www.screeningdunrite.com/",
+      "city": "Port Richey",
+      "county": "pasco",
+      "also": [
+        "pinellas",
+        "hernando",
+        "hillsborough"
+      ],
+      "phone": "727-645-9575",
+      "services": [
+        "Pool enclosure rescreening",
+        "Screen repair",
+        "Enclosure restoration"
+      ],
+      "summary": "Locally owned Pasco County and Tampa Bay company focused on pool enclosure rescreening and restoration, serving Pasco, Pinellas, Hernando, and Hillsborough communities.",
+      "source": "https://www.screeningdunrite.com/"
+    },
+    {
+      "name": "KT Rescreening",
+      "url": "https://www.ktrescreening.com/",
+      "city": "Spring Hill",
+      "county": "hernando",
+      "also": [
+        "pasco",
+        "hillsborough"
+      ],
+      "phone": "(727) 992-9084",
+      "services": [
+        "Rescreening",
+        "Screen repair",
+        "Pool enclosures",
+        "Pet & no-see-um screen"
+      ],
+      "summary": "Spring Hill rescreening company serving Pasco, Hernando, and Hillsborough counties, offering screen repair, pet screen, and no-see-um screen options.",
+      "source": "https://www.ktrescreening.com/"
+    },
+    {
+      "name": "Rain Storm Solutions",
+      "url": "https://rainstormsolutionsllc.com/",
+      "city": "Spring Hill",
+      "county": "hernando",
+      "also": [
+        "pasco"
+      ],
+      "phone": "(727) 857-3714",
+      "license": "SCC131154760",
+      "services": [
+        "Pool cage rescreening",
+        "Lanai & patio rescreening",
+        "Super gutters"
+      ],
+      "summary": "Family-owned Spring Hill company run by Chris and Jennifer Flanagan; alongside seamless gutters it offers pool cage and lanai rescreening across Hernando and Pasco counties.",
+      "source": "https://rainstormsolutionsllc.com/"
+    },
+    {
+      "name": "2H Rescreening",
+      "url": "https://2hrescreening.com/",
+      "city": "Sarasota",
+      "county": "sarasota",
+      "also": [
+        "manatee",
+        "charlotte"
+      ],
+      "phone": "(941) 961-0162",
+      "license": "CRC1334065",
+      "services": [
+        "Pool cage repair",
+        "Rescreening",
+        "New pool cages",
+        "Pool cage painting"
+      ],
+      "summary": "Sarasota pool cage repair and rescreening company serving Sarasota, Manatee, and Charlotte counties, from Palmetto down to Port Charlotte.",
+      "source": "https://2hrescreening.com/"
+    },
+    {
+      "name": "Screenmasters of Sarasota",
+      "url": "https://www.screenmastersofsarasota.com/",
+      "city": "Sarasota",
+      "county": "sarasota",
+      "also": [
+        "manatee"
+      ],
+      "phone": "(941) 371-5778",
+      "services": [
+        "Pool cage rescreening",
+        "Enclosure repair",
+        "New enclosures",
+        "Screen door replacement"
+      ],
+      "summary": "Family owned and operated since 1995 and owner-operated by Leon and Matt Derocher, building and repairing pool cages and screen enclosures in Sarasota and Manatee counties.",
+      "source": "https://www.screenmastersofsarasota.com/"
+    },
+    {
+      "name": "Screen Armors",
+      "url": "https://www.screenarmors.com/",
+      "city": "Osprey",
+      "county": "sarasota",
+      "also": [
+        "manatee",
+        "charlotte"
+      ],
+      "phone": "(941) 404-9699",
+      "services": [
+        "Rescreening",
+        "Pool cage repair",
+        "Lanai refurbishing",
+        "New pool cages"
+      ],
+      "summary": "Screen enclosure specialist in Osprey providing rescreening, repairs, and refurbishing for pool cages and lanais across Sarasota, Manatee, and Charlotte counties.",
+      "source": "https://www.screenarmors.com/"
+    },
+    {
+      "name": "Suncoast Screen",
+      "url": "https://suncoastscreen.com/",
+      "city": "Sarasota",
+      "county": "sarasota",
+      "also": [
+        "manatee"
+      ],
+      "services": [
+        "Screen re-screening",
+        "Pool-cage repair",
+        "Storm & wind damage repair",
+        "Hardware & spline"
+      ],
+      "summary": "Local, family-run screen and pool-cage repair service across Manatee and Sarasota counties, handling panels, full enclosures, storm damage, and hardware and spline.",
+      "source": "https://suncoastscreen.com/"
+    },
+    {
+      "name": "ABC Pool Cage Painting",
+      "url": "https://poolcagepainting.com/",
+      "city": "Sarasota",
+      "county": "sarasota",
+      "also": [
+        "manatee",
+        "lee",
+        "collier",
+        "charlotte",
+        "hillsborough"
+      ],
+      "phone": "(941) 260-7336",
+      "services": [
+        "Pool cage rescreening",
+        "Pool cage painting",
+        "Pool cage repair"
+      ],
+      "summary": "Sarasota-based pool cage painting and rescreening company, in business since 2005, with rescreening pages for Tampa, Bradenton, Cape Coral, Fort Myers, Naples, and Port Charlotte.",
+      "source": "https://poolcagepainting.com/"
+    },
+    {
+      "name": "Bradenton Rescreening Service",
+      "url": "https://www.bradentonrescreening.com/",
+      "city": "Bradenton",
+      "county": "manatee",
+      "also": [
+        "sarasota",
+        "pinellas"
+      ],
+      "phone": "(941) 662-4199",
+      "services": [
+        "Pool enclosure rescreening",
+        "Screen panel replacement",
+        "Lanai screen repair",
+        "Screen door repair"
+      ],
+      "summary": "Based in Bradenton and working up and down the Gulf Coast, offering pool enclosure rescreening, screen panel replacement, and lanai and screen door repair in Bradenton, Sarasota, and St. Petersburg.",
+      "source": "https://www.bradentonrescreening.com/"
+    },
+    {
+      "name": "Over the Top Screens",
+      "url": "https://overthetopscreens.com/",
+      "city": "Bradenton",
+      "county": "manatee",
+      "phone": "(941) 414-0077",
+      "services": [
+        "Pool cage repair",
+        "Screen repair",
+        "Rescreening",
+        "Lanai screens"
+      ],
+      "summary": "Family-owned Bradenton shop led by Jared Freddes, with over 20 years in business, serving Bradenton and Manatee County for pool cage and screen repair.",
+      "source": "https://overthetopscreens.com/"
+    },
+    {
+      "name": "Screen Experts, LLC",
+      "url": "https://www.screenexpertsllc.com/",
+      "city": "Port Charlotte",
+      "county": "charlotte",
+      "phone": "941-216-5246",
+      "license": "SCC131153376",
+      "services": [
+        "Custom screen enclosures",
+        "Enclosure rescreening",
+        "Screen enclosure repairs"
+      ],
+      "summary": "Port Charlotte screen enclosure and aluminum contractor serving Port Charlotte, Punta Gorda, Englewood, Rotonda, Deep Creek, South Gulf Cove, and North Port.",
+      "source": "https://www.screenexpertsllc.com/"
+    },
+    {
+      "name": "Screen Factory Florida",
+      "url": "https://screen-factory-florida.com/",
+      "city": "Fort Myers",
+      "county": "lee",
+      "also": [
+        "collier"
+      ],
+      "phone": "(239) 544-5464",
+      "license": "CRC1335526",
+      "services": [
+        "Screen enclosures",
+        "Pool cages",
+        "Rescreening",
+        "Screen repair"
+      ],
+      "summary": "Fort Myers screen enclosure and pool cage company serving Florida since 2009, with service areas from Cape Coral and Naples to Sarasota, St. Petersburg, and Tampa.",
+      "source": "https://screen-factory-florida.com/"
+    },
+    {
+      "name": "SAS Aluminum (Structural Aluminum & Screening LLC)",
+      "url": "https://sasaluminum.com/",
+      "city": "Fort Myers",
+      "county": "lee",
+      "also": [
+        "collier"
+      ],
+      "phone": "(239) 264-5914",
+      "services": [
+        "Pool enclosures",
+        "Rescreens",
+        "Screen repair"
+      ],
+      "summary": "Licensed Fort Myers aluminum contractor serving Fort Myers, Cape Coral, Naples, and surrounding Southwest Florida communities, from full enclosure builds to rescreens.",
+      "source": "https://sasaluminum.com/"
+    },
+    {
+      "name": "Best Rescreen",
+      "url": "https://bestrescreenco.com/",
+      "city": "Naples",
+      "county": "collier",
+      "also": [
+        "lee"
+      ],
+      "phone": "(239) 344-7774",
+      "services": [
+        "Pool cage rescreening",
+        "Lanai screen repair",
+        "Enclosure inspection"
+      ],
+      "summary": "Pool cage and lanai screen repair company serving Naples, Marco Island, Bonita Springs, Lely Resort, and Vanderbilt Beach.",
+      "source": "https://bestrescreenco.com/"
+    },
+    {
+      "name": "407 Screens",
+      "url": "https://407screens.com/",
+      "city": "Orlando",
+      "county": "orange",
+      "also": [
+        "osceola",
+        "lake"
+      ],
+      "phone": "(407) 785-8404",
+      "services": [
+        "Pool enclosures",
+        "Pool cages",
+        "Screen lanais",
+        "Screen rooms"
+      ],
+      "summary": "Screen enclosure specialist serving Orlando, Kissimmee, Clermont, and Central Florida with custom screen enclosures, pool cages, and lanais.",
+      "source": "https://407screens.com/"
+    },
+    {
+      "name": "A Screen Repair",
+      "url": "https://ascreenrepairinc.com/",
+      "city": "Orlando",
+      "county": "orange",
+      "also": [
+        "seminole",
+        "osceola"
+      ],
+      "phone": "(407) 550-5945",
+      "services": [
+        "Pool screen repair",
+        "Patio & lanai screens",
+        "Enclosure restoration & painting",
+        "Pet doors & screens"
+      ],
+      "summary": "Orlando pool and patio screen repair company serving Central Florida since 1975 across Seminole, Orange, and Osceola counties.",
+      "source": "https://ascreenrepairinc.com/"
+    },
+    {
+      "name": "FullScreenFix",
+      "url": "https://fullscreenfix.com/",
+      "city": "Orlando",
+      "county": "orange",
+      "phone": "407-906-0649",
+      "services": [
+        "Pool screen repair",
+        "Rescreening",
+        "Pool cage painting",
+        "Enclosure installation"
+      ],
+      "summary": "Locally owned Orlando company offering pool screen repair, rescreening, and pool cage painting across Greater Orlando.",
+      "source": "https://fullscreenfix.com/"
+    },
+    {
+      "name": "Custom Screen Builders (L.A. Construction)",
+      "url": "https://customscreenbuilders.com/",
+      "city": "Winter Springs",
+      "county": "seminole",
+      "also": [
+        "orange",
+        "lake",
+        "osceola",
+        "volusia"
+      ],
+      "phone": "(407) 960-5155",
+      "license": "SCC131152193",
+      "services": [
+        "Pool screen enclosures",
+        "Pool screen repair",
+        "Rescreening",
+        "Pool cage painting"
+      ],
+      "summary": "Winter Springs screen enclosure company serving Greater Orlando across Seminole, Orange, Lake, Osceola, and Volusia counties, including pool cage rescreening.",
+      "source": "https://customscreenbuilders.com/"
+    },
+    {
+      "name": "Florida Pool Enclosures",
+      "url": "https://www.floridapoolenclosures.com/",
+      "city": "Longwood",
+      "county": "seminole",
+      "phone": "(407) 260-2800",
+      "license": "SCC056689",
+      "services": [
+        "Pool enclosures",
+        "Two-story enclosures",
+        "Pool enclosure rescreens"
+      ],
+      "summary": "Family owned and operated by the Delahoz family for nearly 30 years, building pool enclosures and rescreening existing enclosures in Central Florida.",
+      "source": "https://www.floridapoolenclosures.com/"
+    },
+    {
+      "name": "Sanford Screen Builders",
+      "url": "https://sanfordscreens.com/",
+      "city": "Sanford",
+      "county": "seminole",
+      "phone": "(407) 584-1054",
+      "services": [
+        "Pool enclosures",
+        "Patio & lanai enclosures",
+        "Screen repair",
+        "Rescreening"
+      ],
+      "summary": "Screen enclosure company serving Sanford and surrounding areas throughout Seminole County with pool, patio, and lanai enclosures, repair, and rescreening.",
+      "source": "https://sanfordscreens.com/"
+    },
+    {
+      "name": "Central Florida Screen Pros",
+      "url": "https://centralfloridascreenpros.com/",
+      "city": "Kissimmee",
+      "county": "osceola",
+      "also": [
+        "orange"
+      ],
+      "phone": "(407) 733-0284",
+      "services": [
+        "Pool screen repair",
+        "Patio screen repair",
+        "Rescreening"
+      ],
+      "summary": "Family-owned screen repair company serving Orlando, Kissimmee, and the Osceola County region, with a 3-year warranty.",
+      "source": "https://centralfloridascreenpros.com/"
+    },
+    {
+      "name": "Patio Shield Services",
+      "url": "https://patioshieldservices.com/",
+      "city": "Kissimmee",
+      "county": "osceola",
+      "also": [
+        "orange",
+        "polk"
+      ],
+      "phone": "(407) 780-8084",
+      "services": [
+        "Pool enclosure rescreening",
+        "Patio screen repair",
+        "Pool enclosure restoration"
+      ],
+      "summary": "Kissimmee and Orlando area specialist in patio screen repair and pool enclosure rescreening, serving Kissimmee, Orlando, Davenport, and surrounding Central Florida.",
+      "source": "https://patioshieldservices.com/"
+    },
+    {
+      "name": "Mid-Florida Rescreening",
+      "url": "https://midfloridarescreening.com/",
+      "city": "Lakeland",
+      "county": "polk",
+      "also": [
+        "hillsborough"
+      ],
+      "phone": "863-808-9647",
+      "services": [
+        "Pool screen repair",
+        "Pool cage rescreening",
+        "Porch & lanai rescreening"
+      ],
+      "summary": "Family-owned business founded by father and son Casey and Austin, offering pool screen repair, pool cage rescreening, and porch and lanai screen replacement across Polk and Hillsborough counties.",
+      "source": "https://midfloridarescreening.com/"
+    },
+    {
+      "name": "What the Bruck Aluminum",
+      "url": "https://whatthebruck.com/",
+      "city": "Lakeland",
+      "county": "polk",
+      "phone": "(863) 279-6214",
+      "services": [
+        "Screen enclosure repair",
+        "Pool screen repair",
+        "Pool cage rescreening",
+        "Custom aluminum work"
+      ],
+      "summary": "Local, family-owned Lakeland screen and aluminum company serving all of Polk County, including Winter Haven, Auburndale, and Bartow.",
+      "source": "https://whatthebruck.com/"
+    },
+    {
+      "name": "Ultra Screening Solutions",
+      "url": "https://ultrascreeningsolutions.com/",
+      "city": "Lakeland",
+      "county": "polk",
+      "phone": "(863) 605-4264",
+      "services": [
+        "Pool cage rescreening",
+        "Pool cage repair & repaint",
+        "Patio & lanai rescreening"
+      ],
+      "summary": "Family-owned Lakeland company serving Central Florida for 7+ years with rescreening, pool cage repair and repainting, and re-vinyl window replacement.",
+      "source": "https://ultrascreeningsolutions.com/"
+    },
+    {
+      "name": "ScreenWorks Inc",
+      "url": "https://screenworksjax.com/",
+      "city": "Orange Park",
+      "county": "clay",
+      "also": [
+        "duval",
+        "st-johns",
+        "nassau"
+      ],
+      "phone": "904-272-8604",
+      "license": "SCC056774",
+      "services": [
+        "Custom screen enclosures",
+        "Pool cage rescreening",
+        "Screen repair"
+      ],
+      "summary": "Family-owned screen enclosure company based in Orange Park since 1997, serving Jacksonville and Clay, St. Johns, and Nassau counties.",
+      "source": "https://screenworksjax.com/"
+    },
+    {
+      "name": "P&D Screen Repair",
+      "url": "https://www.pdscreenrepair.com/",
+      "city": "Jacksonville",
+      "county": "duval",
+      "also": [
+        "clay"
+      ],
+      "phone": "(904) 679-9509",
+      "services": [
+        "Screen repair",
+        "Complete rescreens",
+        "Pool cage screens"
+      ],
+      "summary": "Jacksonville screen repair and installation company serving the area since 2022, including complete rescreens.",
+      "source": "https://www.pdscreenrepair.com/"
+    },
+    {
+      "name": "Screen'D In",
+      "url": "https://screend-in.com/",
+      "city": "Jacksonville area",
+      "county": "duval",
+      "also": [
+        "st-johns",
+        "nassau",
+        "clay"
+      ],
+      "phone": "(904) 577-6206",
+      "services": [
+        "Pool & screen enclosures",
+        "Rescreening",
+        "Screen repair",
+        "Lanai enclosures"
+      ],
+      "summary": "Family-owned Northeast Florida specialist in new pool enclosures, lanais, and rescreening, building across roughly an hour's radius of the Jacksonville-St. Johns area.",
+      "source": "https://screend-in.com/"
+    },
+    {
+      "name": "Screen Enclosure Specialists",
+      "url": "https://enclosurespecialist.com/",
+      "city": "St. Augustine area",
+      "county": "st-johns",
+      "also": [
+        "duval",
+        "nassau",
+        "clay"
+      ],
+      "phone": "(904) 753-9267",
+      "license": "SCC131153585",
+      "services": [
+        "New screen enclosures",
+        "Rebuilds",
+        "Rescreening & repair"
+      ],
+      "summary": "North Florida screen enclosure contractor for new pool and patio enclosures, rebuilds, and repair, serving all of St. Johns, Duval, Nassau, and Clay counties.",
+      "source": "https://enclosurespecialist.com/"
+    },
+    {
+      "name": "St. Augustine Screens",
+      "url": "https://staugustinescreens.com/",
+      "city": "St. Augustine",
+      "county": "st-johns",
+      "phone": "(904) 746-9543",
+      "services": [
+        "Pool enclosures",
+        "Patio & lanai enclosures",
+        "Screen repair",
+        "Rescreening"
+      ],
+      "summary": "Screen enclosure company serving St. Augustine and surrounding areas throughout St. Johns County with pool, patio, porch, and lanai enclosures.",
+      "source": "https://staugustinescreens.com/"
+    },
+    {
+      "name": "All Aluminum & Screening",
+      "url": "https://www.allaluminumscreening.com/",
+      "city": "West Melbourne",
+      "county": "brevard",
+      "phone": "(321) 682-1297",
+      "services": [
+        "Pool enclosures",
+        "Patio enclosures",
+        "Pool screen repair",
+        "Rescreening"
+      ],
+      "summary": "Family-owned patio and pool screen enclosure team serving all of Brevard County and Central Florida, handling permits, builds, and storm repairs.",
+      "source": "https://www.allaluminumscreening.com/"
+    },
+    {
+      "name": "Day's Aluminum Products",
+      "url": "https://daysaluminumproducts.com/",
+      "city": "Melbourne",
+      "county": "brevard",
+      "phone": "321-821-8685",
+      "services": [
+        "Pool screen repair",
+        "Rescreening",
+        "Screen doors"
+      ],
+      "summary": "Local, family-owned Melbourne company offering pool screen repair and rescreening across Brevard County and the Space Coast.",
+      "source": "https://daysaluminumproducts.com/"
+    },
+    {
+      "name": "Lafferty Aluminum & Screening",
+      "url": "https://www.laffertyfl.com/",
+      "city": "Palm Bay",
+      "county": "brevard",
+      "also": [
+        "indian-river"
+      ],
+      "phone": "(321) 652-1078",
+      "services": [
+        "Screen enclosures",
+        "Pool screen repair",
+        "Rescreening"
+      ],
+      "summary": "Family-owned aluminum contractor based in Palm Bay that designs and builds screen enclosures and offers pool screen repair across Brevard and Indian River counties.",
+      "source": "https://www.laffertyfl.com/"
+    },
+    {
+      "name": "Screen Repair Bros",
+      "url": "https://www.screenrepairbros.com/",
+      "city": "Titusville",
+      "county": "brevard",
+      "phone": "(321) 805-7581",
+      "services": [
+        "Pool cage re-screening",
+        "Screen repair",
+        "Patio & lanai screens"
+      ],
+      "summary": "Titusville-based pool cage re-screening and screen repair service serving Brevard County and the Space Coast, with an online ballpark estimate tool.",
+      "source": "https://www.screenrepairbros.com/"
+    },
+    {
+      "name": "NXT Level Screening",
+      "url": "https://www.nxtlevelscreening.com/",
+      "city": "Daytona Beach",
+      "county": "volusia",
+      "phone": "(386) 259-0178",
+      "services": [
+        "Pool cage & patio rescreening",
+        "Screen & cage repair",
+        "Screen door repair"
+      ],
+      "summary": "Local family-owned Volusia County screen specialist offering pool cage and patio rescreening, cage repair, and screen door repair from Ormond Beach to Deltona.",
+      "source": "https://www.nxtlevelscreening.com/"
+    },
+    {
+      "name": "Volusia Screen Experts",
+      "url": "https://volusiascreenexperts.com/",
+      "city": "Edgewater",
+      "county": "volusia",
+      "phone": "(386) 280-5100",
+      "services": [
+        "Screen replacement",
+        "Screen enclosures",
+        "Motorized screens"
+      ],
+      "summary": "Volusia County screen enclosure company offering screen replacement, screen enclosure services, and motorized screens from Daytona Beach to DeLand.",
+      "source": "https://floridascreentechs.com/"
+    },
+    {
+      "name": "Aces Up Screens",
+      "url": "https://acesupscreens.com/",
+      "city": "Palm Beach County",
+      "county": "palm-beach",
+      "also": [
+        "broward"
+      ],
+      "phone": "(954) 548-1934",
+      "services": [
+        "Pool enclosures",
+        "Patio screening",
+        "Screen repair",
+        "Fascia replacement"
+      ],
+      "summary": "Screen enclosure company serving all of Palm Beach County and northern Broward, with over 30 years of experience.",
+      "source": "https://acesupscreens.com/"
+    },
+    {
+      "name": "PJ's Rescreening",
+      "url": "https://www.pjsscreening.com/",
+      "city": "Jupiter",
+      "county": "palm-beach",
+      "phone": "(561) 576-9979",
+      "services": [
+        "Rescreening & screen repair",
+        "Custom screen enclosures",
+        "Pool cages",
+        "Restoration"
+      ],
+      "summary": "Jupiter lanai and pool cage screening company serving all of Palm Beach County with rescreening, restoration, and custom screen enclosures.",
+      "source": "https://www.pjsscreening.com/"
+    },
+    {
+      "name": "Pioneer Screen Enclosures",
+      "url": "https://www.pioneerscreen.com/",
+      "city": "Stuart",
+      "county": "martin",
+      "also": [
+        "st-lucie",
+        "palm-beach",
+        "okeechobee"
+      ],
+      "phone": "772-283-9197",
+      "services": [
+        "Pool screen enclosures",
+        "Screen repair & rescreening",
+        "Porch & patio screens"
+      ],
+      "summary": "Screen enclosure company servicing much of South Florida for over 35 years, including Stuart, Port St. Lucie, Jupiter, West Palm Beach, and Okeechobee.",
+      "source": "https://www.pioneerscreen.com/"
+    },
+    {
+      "name": "Broward Screen Pros",
+      "url": "https://browardscreenpros.com/",
+      "city": "Broward County",
+      "county": "broward",
+      "phone": "954-866-0924",
+      "services": [
+        "Pool screen rescreening",
+        "Frame repair",
+        "Screen door repair",
+        "Aluminum restoration"
+      ],
+      "summary": "Broward County based pool screen enclosure repair company serving Pembroke Pines, Davie, Miramar, Cooper City, Weston, and all of Broward County.",
+      "source": "https://browardscreenpros.com/"
+    },
+    {
+      "name": "Chuck's Screening Co.",
+      "url": "https://chucksscreeningco.com/",
+      "city": "Hollywood",
+      "county": "broward",
+      "phone": "(954) 981-7982",
+      "services": [
+        "Pool & patio enclosure rescreening",
+        "Screen repair",
+        "Screen doors"
+      ],
+      "summary": "Family owned and operated in Hollywood since 1991, providing pool and patio enclosure rescreening and repair across Broward County.",
+      "source": "https://chucksscreeningco.com/"
+    },
+    {
+      "name": "TD Screen FL",
+      "url": "https://tdscreenfl.com/",
+      "city": "Plantation",
+      "county": "broward",
+      "also": [
+        "miami-dade",
+        "palm-beach"
+      ],
+      "phone": "(305) 540-7222",
+      "services": [
+        "Screen enclosure repair",
+        "Rescreening",
+        "Screen enclosure restoration"
+      ],
+      "summary": "Locally owned, owner-operated screen repair and enclosure restoration company serving Miami-Dade, Broward, and Palm Beach counties.",
+      "source": "https://tdscreenfl.com/"
+    },
+    {
+      "name": "Quality Screen Enclosure",
+      "url": "https://www.qualityscreenenclosure.com/",
+      "city": "Hallandale Beach",
+      "county": "broward",
+      "also": [
+        "miami-dade",
+        "sarasota"
+      ],
+      "phone": "(786) 657-4674",
+      "services": [
+        "Screen enclosures",
+        "Rescreening",
+        "Pool cages",
+        "Storm repair"
+      ],
+      "summary": "Family-run screen enclosure company serving Broward, Miami-Dade, and Sarasota since 2017, with a second crew based in North Port for Southwest Florida.",
+      "source": "https://www.qualityscreenenclosure.com/"
+    },
+    {
+      "name": "Tallahassee Screens",
+      "url": "https://tallahasseescreens.com/",
+      "city": "Tallahassee",
+      "county": "leon",
+      "phone": "(850) 779-8315",
+      "services": [
+        "Pool enclosures",
+        "Patio & lanai enclosures",
+        "Screen repair",
+        "Rescreening"
+      ],
+      "summary": "Screen company serving Tallahassee and surrounding areas throughout Leon County with enclosures for pools, patios, and lanais.",
+      "source": "https://tallahasseescreens.com/"
+    },
+    {
+      "name": "Gulf Coast Pool Cage Pros",
+      "url": "https://gulfcoastpoolcagepros.com/",
+      "city": "Milton",
+      "county": "santa-rosa",
+      "also": [
+        "escambia"
+      ],
+      "phone": "850-359-5810",
+      "services": [
+        "Pool cage rescreening",
+        "Pool cage screen repair",
+        "New pool cages"
+      ],
+      "summary": "Milton pool cage company serving Escambia and Santa Rosa counties, including Pensacola, Gulf Breeze, Milton, Pace, and Navarre.",
+      "source": "https://gulfcoastpoolcagepros.com/"
+    }
+  ]
+}

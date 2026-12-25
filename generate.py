@@ -309,7 +309,7 @@ def build_index(listings, groups):
 <section class="section section-alt" id="counties"><div class="wrap">
   <p class="kicker">Provider Directory</p>
   <h2>Pool cage &amp; screen enclosure companies by county</h2>
-  <p>Browse all 67 Florida counties. Every county page links to the official Florida DBPR license search so you can check a contractor before hiring.</p>
+  <p>Browse all 67 Florida counties, or check any contractor right away on the <a href="{DBPR}" target="_blank" rel="noopener noreferrer">official Florida DBPR license search</a> before hiring.</p>
   <label class="small" for="county-filter">Filter counties</label>
   <input type="search" id="county-filter" class="search" placeholder="Type a county name, e.g. Hillsborough" autocomplete="off">
   <div class="county-grid" id="county-grid">

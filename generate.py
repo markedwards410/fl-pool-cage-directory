@@ -8,6 +8,7 @@ sitemap.xml and robots.txt into the repo root. CNAME is never touched.
 """
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -76,6 +77,234 @@ LOGO = ('<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="4
 
 NAV = [("", "Home"), ("#rescreen-estimator", "Cost Estimator"), ("#mesh-finder", "DIY Mesh Finder"),
        ("guides/", "2026 Code & Guides"), ("counties/", "Directory")]
+
+
+LD_SITE_DESCRIPTION = "Florida pool cage directory with a rescreening cost estimator, screen mesh and DIY repair material finder, 2026 Florida Building Code guides, and pool cage and screen companies in all 67 counties."
+LD_ORG_DESCRIPTION = "Independent informational directory of Florida pool cage rescreening, screen enclosure, and screen repair companies, with cost and mesh tools. Not affiliated with or endorsed by Phifer, Super Screen, or the Florida Department of Business and Professional Regulation (DBPR)."
+LD_SECTIONS = [
+    ("Pool Cage Rescreening Cost Estimator", "#rescreen-estimator"),
+    ("Screen Mesh & DIY Repair Material Finder", "#mesh-finder"),
+    ("2026 Florida Pool Cage Code & Guides", "guides/"),
+    ("Pool Cage & Screen Enclosure Companies by County", "counties/"),
+    ("Screen Pros: List Your Business Free", "#list-your-business"),
+]
+LD_COUNTY_TITLE = "{name} County Pool Cage Rescreening & Screen Enclosure Companies"
+LD_COUNTY_DESC = "Pool cage rescreening, screen enclosure, and screen repair companies in {name} County, Florida, with a link to verify Florida DBPR contractor licenses."
+LD_COUNTY_LIST = "Pool cage and screen companies listed for {name} County"
+LD_HUB_TITLE = "Pool Cage & Screen Companies by County"
+LD_GUIDES_TITLE = "2026 Florida Pool Cage Code & Guides"
+LD_GUIDES_CRUMB = "2026 Code & Guides"
+LD_LLMS_SUMMARY = "Florida pool cage and screen enclosure tools and an independent directory of rescreening, screen enclosure, and screen repair companies, with {listings} listings across {covered} of the 67 Florida counties."
+LD_LLMS_NOTE = "Florida Pool Cage Directory is an independent informational directory and is not affiliated with or endorsed by Phifer, Super Screen, or the Florida Department of Business and Professional Regulation (DBPR). Listings describe what each company publicly states on its own website. Always verify a contractor's license on the official Florida DBPR license search (https://www.myfloridalicense.com/wl11.asp). Cost estimates are estimates, not quotes. Guides are general information, not professional advice; confirm requirements with your local building department."
+LD_LLMS_TOOLS = [
+    ("Homepage", "", "overview of the tools, guides, and county directory", None),
+    ("Pool Cage Rescreening Cost Estimator", "#rescreen-estimator", "estimated rescreening cost range by cage size and screen mesh", None),
+    ("Screen Mesh & DIY Repair Material Finder", "#mesh-finder", "match a screen repair to mesh and materials", None),
+    ("2026 Florida Pool Cage Code & Guides", "guides/", "Florida Building Code, rescreening permits, pool barrier screen doors, and screen mesh", None),
+    ("Pool Cage & Screen Companies by County", "counties/", "all 67 Florida county pages", None),
+    ("Florida DBPR Contractor License Search", None, "official state license lookup", "https://www.myfloridalicense.com/wl11.asp"),
+    ("List Your Business Free", "#list-your-business", "for screen pros who want to be listed", None),
+]
+
+
+# ---------------------------------------------------------------------------
+# Schema.org JSON-LD structured data + llms.txt (for Google and AI search)
+# ---------------------------------------------------------------------------
+def jsonld_script(data):
+    """Serialize JSON-LD safely for embedding in HTML (</ becomes backslash-slash)."""
+    payload = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return '<script type="application/ld+json">\n' + payload + "\n</script>"
+
+
+def _breadcrumb(items, crumb_id):
+    return {
+        "@type": "BreadcrumbList",
+        "@id": crumb_id,
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": name, "item": item}
+            for i, (name, item) in enumerate(items)
+        ],
+    }
+
+
+def _listing_item(position, entry):
+    item = {"@type": "LocalBusiness", "name": entry["name"]}
+    if entry.get("url"):
+        item["url"] = entry["url"]
+    if entry.get("city"):
+        item["address"] = {"@type": "PostalAddress", "addressLocality": entry["city"], "addressRegion": "FL", "addressCountry": "US"}
+    if entry.get("phone"):
+        item["telephone"] = entry["phone"]
+    if entry.get("services"):
+        item["description"] = "Services listed: " + ", ".join(entry["services"])
+    return {"@type": "ListItem", "position": position, "item": item}
+
+
+def _home_jsonld():
+    org_id = BASE_URL + "#organization"
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": BASE_URL + "#website",
+                "url": BASE_URL,
+                "name": SITE_NAME,
+                "description": LD_SITE_DESCRIPTION,
+                "inLanguage": "en-US",
+                "publisher": {"@id": org_id},
+            },
+            {
+                "@type": "Organization",
+                "@id": org_id,
+                "name": SITE_NAME,
+                "url": BASE_URL,
+                "email": CONTACT,
+                "description": LD_ORG_DESCRIPTION,
+                "areaServed": {"@type": "State", "name": "Florida"},
+                "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT},
+            },
+            {
+                "@type": "ItemList",
+                "@id": BASE_URL + "#sections",
+                "name": "Key sections and tools on " + SITE_NAME,
+                "numberOfItems": len(LD_SECTIONS),
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1, "name": name, "url": BASE_URL + p}
+                    for i, (name, p) in enumerate(LD_SECTIONS)
+                ],
+            },
+        ],
+    }
+
+
+def _county_jsonld(slug, items):
+    name = COUNTY_NAMES[slug]
+    page_url = BASE_URL + "counties/" + slug + "/"
+    graph = [
+        {
+            "@type": "CollectionPage",
+            "@id": page_url + "#webpage",
+            "url": page_url,
+            "name": LD_COUNTY_TITLE.format(name=name),
+            "description": LD_COUNTY_DESC.format(name=name),
+            "inLanguage": "en-US",
+            "isPartOf": {"@id": BASE_URL + "#website"},
+            "about": {"@type": "AdministrativeArea", "name": f"{name} County, Florida"},
+            "breadcrumb": {"@id": page_url + "#breadcrumb"},
+        },
+        _breadcrumb([
+            (SITE_NAME, BASE_URL),
+            ("Counties", BASE_URL + "counties/"),
+            (f"{name} County", page_url),
+        ], page_url + "#breadcrumb"),
+    ]
+    if items:
+        graph[0]["mainEntity"] = {"@id": page_url + "#listings"}
+        graph.append({
+            "@type": "ItemList",
+            "@id": page_url + "#listings",
+            "name": LD_COUNTY_LIST.format(name=name),
+            "numberOfItems": len(items),
+            "itemListElement": [_listing_item(i + 1, x) for i, x in enumerate(items)],
+        })
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+LD_SUBPAGES = {
+    "counties/": (LD_HUB_TITLE, "Counties"),
+    "guides/": (LD_GUIDES_TITLE, LD_GUIDES_CRUMB),
+    "privacy/": ("Privacy Policy", "Privacy Policy"),
+    "terms/": ("Terms of Use & Disclaimer", "Terms & Disclaimer"),
+    "disclosure/": ("Affiliate & Sponsorship Disclosure", "Affiliate & Sponsorship Disclosure"),
+}
+
+
+def _subpage_jsonld(path, description):
+    title, crumb = LD_SUBPAGES[path]
+    page_url = BASE_URL + path
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": page_url + "#webpage",
+                "url": page_url,
+                "name": title,
+                "description": description,
+                "inLanguage": "en-US",
+                "isPartOf": {"@id": BASE_URL + "#website"},
+                "breadcrumb": {"@id": page_url + "#breadcrumb"},
+            },
+            _breadcrumb([(SITE_NAME, BASE_URL), (crumb, page_url)], page_url + "#breadcrumb"),
+        ],
+    }
+
+
+def _meta_description(content):
+    m = re.search(r'<meta name="description" content="([^"]*)"', content)
+    return html.unescape(m.group(1)) if m else ""
+
+
+_LD_GROUPS = {}
+
+
+def add_jsonld(path, content):
+    """Inject the right JSON-LD block into <head> of a generated page."""
+    data = None
+    if path == "index.html":
+        data = _home_jsonld()
+    elif path.startswith("counties/") and path.endswith("/index.html") and path != "counties/index.html":
+        slug = path.split("/")[1]
+        if slug in COUNTY_NAMES:
+            data = _county_jsonld(slug, _LD_GROUPS.get(slug, []))
+    elif path.endswith("/index.html") and path[: -len("index.html")] in LD_SUBPAGES:
+        data = _subpage_jsonld(path[: -len("index.html")], _meta_description(content))
+    if data is None or "application/ld+json" in content:
+        return content
+    return content.replace("</head>", jsonld_script(data) + "\n</head>", 1)
+
+
+def build_llms_txt(listings, groups):
+    rows = sorted(((len(groups.get(s, [])), n, s) for s, n, _ in COUNTIES), key=lambda r: (-r[0], r[1]))
+    covered = sum(1 for r in rows if r[0])
+    top = "\n".join(f"- [{n} County]({BASE_URL}counties/{s}/): {k} listing{'s' if k != 1 else ''}" for k, n, s in rows[:12] if k)
+    all_counties = ", ".join(f"[{n}]({BASE_URL}counties/{s}/)" for _, n, s in sorted(rows, key=lambda r: r[1]))
+    guides = "\n".join(f"- [{t}]({BASE_URL}guides/#{g})" for g, t in GUIDES)
+    tools = "\n".join((f"- [{name}]({BASE_URL}{p})" if p is not None else f"- [{name}]({ext})") + (f": {desc}" if desc else "") for name, p, desc, ext in LD_LLMS_TOOLS)
+    return f"""# {SITE_NAME}
+
+> {LD_LLMS_SUMMARY.format(listings=len(listings), covered=covered)}
+
+{LD_LLMS_NOTE}
+
+## Key pages and tools
+
+{tools}
+
+## Guides
+
+{guides}
+
+## Counties with the most listings
+
+{top}
+
+## All 67 county pages
+
+{all_counties}
+
+## Legal
+
+- [Privacy Policy]({BASE_URL}privacy/)
+- [Terms of Use & Disclaimer]({BASE_URL}terms/)
+- [Affiliate & Sponsorship Disclosure]({BASE_URL}disclosure/)
+
+## Contact
+
+- Email: {CONTACT}
+- Sitemap: {BASE_URL}sitemap.xml
+"""
 
 
 def layout(path, title, description, body):
@@ -814,12 +1043,16 @@ FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect wi
 def write(path, content):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
+    if path.endswith(".html"):
+        content = add_jsonld(path, content)
     p.write_text(content, encoding="utf-8")
 
 
 def main():
     listings = load_listings()
     groups = by_county(listings)
+    _LD_GROUPS.clear()
+    _LD_GROUPS.update(groups)
     write("index.html", build_index(listings, groups))
     write("counties/index.html", build_counties_hub(groups))
     for slug, name, region in COUNTIES:
@@ -839,6 +1072,7 @@ def main():
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                + "".join(f"  <url><loc>{html.escape(BASE_URL + p)}</loc></url>\n" for p in paths) + "</urlset>\n")
     write("sitemap.xml", sitemap)
+    write("llms.txt", build_llms_txt(listings, groups))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n")
     covered = sum(1 for slug, _, _ in COUNTIES if groups.get(slug))
     print(f"done: {len(COUNTIES)} county pages, {len(paths) + 1} HTML pages, {len(listings)} listings across {covered} counties")

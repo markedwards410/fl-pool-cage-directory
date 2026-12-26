@@ -475,7 +475,7 @@ def sister_card():
   </aside>
 </div></section>"""
 
-# ---- Request Free Local Quotes form (FormSubmit -> {CONTACT}) ----
+# ---- Request Free Local Quotes form (runs in the browser; opens a pre-filled mailto: email to {CONTACT}) ----
 QUOTE_SERVICES = [
     'Full pool cage rescreening',
     '1–2 torn panel repair',
@@ -498,10 +498,8 @@ def quote_county_options(selected=None):
 def quote_form(slug=None, name=None, heading="h2"):
     """Quote request form. On a county page, pass slug/name to pre-select that county."""
     if slug:
-        subject = f"New {name} County {QUOTE_SHORT} Quote Request"
         fid = f"quote-{slug}"
     else:
-        subject = f"New {SITE_NAME} Quote Request"
         fid = "quote-home"
     services = "\n        ".join(f'<option value="{e(sv)}">{e(sv)}</option>' for sv in QUOTE_SERVICES)
     where = f" in {e(name)} County" if slug else " in your Florida county"
@@ -510,11 +508,7 @@ def quote_form(slug=None, name=None, heading="h2"):
     <div class="quote-head"><p class="kicker">Free &middot; No obligation</p>
     <{heading}>Request Free Local Quotes</{heading}>
     <p>Tell us what you need and we will share your request with local Florida companies offering pool cage rescreening, screen repair, or enclosure{where}, so they can send you a quote.</p></div>
-    <form class="quote-form" action="https://formsubmit.co/{CONTACT}" method="POST">
-      <input type="hidden" name="_subject" value="{e(subject)}">
-      <input type="hidden" name="_next" value="{BASE_URL}thanks/">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="quote-form" data-quote-to="{CONTACT}" data-quote-kind="{e(QUOTE_SHORT)}" action="mailto:{CONTACT}" method="get">
       <div class="two">
         <label for="{fid}-name">Your name<input type="text" id="{fid}-name" name="name" required autocomplete="name" maxlength="120"></label>
         <label for="{fid}-contact">Email or phone<input type="text" id="{fid}-contact" name="contact" required placeholder="you@email.com or (813) 555-0199" maxlength="160"></label>
@@ -530,8 +524,10 @@ def quote_form(slug=None, name=None, heading="h2"):
       </div>
       <label for="{fid}-details">Short project details <span class="muted" style="font-weight:400">(optional)</span><textarea id="{fid}-details" name="details" rows="3" placeholder="{e(QUOTE_DETAILS_PLACEHOLDER)}" maxlength="2000"></textarea></label>
       <p class="small quote-consent">By submitting, you ask us to share your request with local Florida companies serving your county so they can send you a quote. We never sell your information to data brokers. See our <a href="/privacy/">Privacy Policy</a>.</p>
-      <button type="submit" class="btn btn-primary quote-submit">Request Free Local Quotes</button>
-      <p class="small muted quote-fallback">Prefer email? Send your request directly to {CONTACT_LINK}.</p>
+      <button type="submit" class="btn btn-primary quote-submit">Open Pre-Filled Quote Email</button>
+      <div class="quote-status" id="{fid}-status" role="status" aria-live="polite" hidden></div>
+      <noscript><p class="small quote-noscript">This form needs JavaScript to build your email. You can also email your request directly to {CONTACT_LINK}.</p></noscript>
+      <p class="small muted quote-fallback">Prefer to write it yourself? Send your request directly to {CONTACT_LINK}.</p>
     </form>
   </div>
 </div></section>"""
@@ -793,7 +789,7 @@ def build_privacy():
 <ul>
   <li><strong>Emails you send us.</strong> If you email {CONTACT_LINK}, we receive your email address, anything you write, and any listing details you include (such as a business name, website, location, and services). We use this only to respond and to verify, update, correct, or remove listings.</li>
   <li><strong>Basic technical logs.</strong> Our hosting provider, GitHub Pages, may automatically record basic technical information such as IP addresses, browser type, and pages requested, for security and operations, under GitHub's own privacy practices.</li>
-  <li><strong>Quote requests you submit.</strong> If you use the <strong>Request Free Local Quotes</strong> form on our homepage or a county page, we receive the name, email address or phone number, Florida county, service needed, and any project details you enter. The form is delivered through FormSubmit (<a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">formsubmit.co</a>), a third-party form delivery service, which forwards your submission by email to our {CONTACT_LINK} inbox. FormSubmit processes the submission under its own privacy practices.</li>
+  <li><strong>Quote requests you submit.</strong> If you use the <strong>Request Free Local Quotes</strong> form on our homepage or a county page, the quote form runs locally in your browser and opens a pre-filled email in your own email app, addressed to {CONTACT_LINK}. No third-party form processor receives your data. Nothing reaches us unless you choose to send that email; if you do, we receive the name, email address or phone number, Florida county, service needed, and any project details you entered (plus your email address, which your email app includes as the sender).</li>
   <li><strong>No analytics.</strong> We do not currently use analytics trackers.</li>
 </ul>
 
@@ -1034,6 +1030,13 @@ fieldset.two{grid-template-columns:1fr}
 .quote-consent{margin:0;color:var(--muted)}
 .quote-submit{justify-self:start}
 .quote-fallback{margin:0}
+.quote-noscript{margin:0}
+.quote-status{background:var(--aqua);border:1.5px solid var(--teal);border-radius:12px;padding:14px 16px;color:var(--ink)}
+.quote-status[hidden]{display:none}
+.quote-status p{margin:0 0 10px}
+.quote-status-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.quote-status .quote-copy-done{font-weight:600;color:var(--teal-d)}
+.quote-status textarea.quote-copy-fallback{width:100%;margin-top:10px;font:inherit;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
 
 """
 
@@ -1125,6 +1128,62 @@ JS = r"""(function(){
       '<p class="small muted" style="margin-top:.5rem"><em>Affiliate link: As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</em></p>';
   }
   if(mf){mf.addEventListener("submit",function(ev){ev.preventDefault();renderMesh();}); $("mesh-need").addEventListener("change",renderMesh); renderMesh();}
+
+  // Quote request form: build a pre-filled mailto: email locally (no third-party form service)
+  function qval(form,name){var el=form.elements[name]; return el?String(el.value||"").trim():"";}
+  function copyText(text,done,fallbackBox){
+    function fallback(){
+      var ta=fallbackBox;
+      if(ta){ta.hidden=false; ta.value=text; ta.focus(); ta.select();
+        try{ if(document.execCommand("copy")){ done("Copied!"); return; } }catch(e){}
+        done("Select the text below and copy it.");
+      } else { done("Copying isn't available in this browser."); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done("Copied!");},fallback);
+    } else { fallback(); }
+  }
+  var qforms=document.querySelectorAll("form.quote-form");
+  Array.prototype.forEach.call(qforms,function(form){
+    form.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var missing=null;
+      ["name","contact","county","service"].forEach(function(n){
+        var el=form.elements[n]; if(!el) return;
+        var ok=qval(form,n)!=="";
+        if(el.setCustomValidity) el.setCustomValidity(ok?"":"Please fill out this field.");
+        if(!ok&&!missing) missing=el;
+      });
+      if(missing){ if(form.reportValidity) form.reportValidity(); else missing.focus(); return; }
+      var to=form.getAttribute("data-quote-to");
+      var kind=form.getAttribute("data-quote-kind")||"Quote";
+      var name=qval(form,"name"), contact=qval(form,"contact"), county=qval(form,"county"), service=qval(form,"service"), details=qval(form,"details");
+      var subj=county+" "+kind+" Quote Request";
+      var body="Hello,\n\nI would like to request a free local quote.\n\n"+
+        "Name: "+name+"\n"+
+        "Contact (email or phone): "+contact+"\n"+
+        "County: "+county+"\n"+
+        "Service needed: "+service+"\n"+
+        "Project details: "+(details||"(none provided)")+"\n\n"+
+        "Thank you!";
+      var href="mailto:"+to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+      var status=form.querySelector(".quote-status");
+      if(status){
+        status.innerHTML='<p>Your email app should open with your quote request pre-filled to <strong>'+esc(to)+'</strong>. Didn\'t open? <a class="quote-open-link" href="'+esc(href)+'">Open email link</a> or tap <strong>Copy request text</strong> below.</p>'+
+          '<div class="quote-status-actions"><button type="button" class="btn btn-primary btn-sm quote-copy">Copy request text</button><span class="quote-copy-done" aria-live="polite"></span></div>'+
+          '<textarea class="quote-copy-fallback" rows="7" readonly hidden aria-label="Quote request text"></textarea>';
+        status.hidden=false;
+        var btn=status.querySelector(".quote-copy");
+        var full="To: "+to+"\nSubject: "+subj+"\n\n"+body;
+        btn.addEventListener("click",function(){
+          copyText(full,function(msg){status.querySelector(".quote-copy-done").textContent=msg;},status.querySelector(".quote-copy-fallback"));
+        });
+      }
+      window.location.href=href;
+    });
+    form.addEventListener("input",function(ev){ if(ev.target&&ev.target.setCustomValidity) ev.target.setCustomValidity(""); });
+    form.addEventListener("change",function(ev){ if(ev.target&&ev.target.setCustomValidity) ev.target.setCustomValidity(""); });
+  });
 })();
 """
 

@@ -95,11 +95,7 @@
     <div class="quote-head"><p class="kicker">Free &middot; No obligation</p>
     <h2>Request Free Local Quotes</h2>
     <p>Tell us what you need and we will share your request with local Florida companies offering pool cage rescreening, screen repair, or enclosure in Jackson County, so they can send you a quote.</p></div>
-    <form class="quote-form" action="https://formsubmit.co/hello@floridapoolcagedirectory.com" method="POST">
-      <input type="hidden" name="_subject" value="New Jackson County Pool Cage Quote Request">
-      <input type="hidden" name="_next" value="https://floridapoolcagedirectory.com/thanks/">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <form class="quote-form" data-quote-to="hello@floridapoolcagedirectory.com" data-quote-kind="Pool Cage" action="mailto:hello@floridapoolcagedirectory.com" method="get">
       <div class="two">
         <label for="quote-jackson-name">Your name<input type="text" id="quote-jackson-name" name="name" required autocomplete="name" maxlength="120"></label>
         <label for="quote-jackson-contact">Email or phone<input type="text" id="quote-jackson-contact" name="contact" required placeholder="you@email.com or (813) 555-0199" maxlength="160"></label>
@@ -186,8 +182,10 @@
       </div>
       <label for="quote-jackson-details">Short project details <span class="muted" style="font-weight:400">(optional)</span><textarea id="quote-jackson-details" name="details" rows="3" placeholder="e.g. cage size, number of panels, city, or what needs repair" maxlength="2000"></textarea></label>
       <p class="small quote-consent">By submitting, you ask us to share your request with local Florida companies serving your county so they can send you a quote. We never sell your information to data brokers. See our <a href="/privacy/">Privacy Policy</a>.</p>
-      <button type="submit" class="btn btn-primary quote-submit">Request Free Local Quotes</button>
-      <p class="small muted quote-fallback">Prefer email? Send your request directly to <a href="mailto:hello@floridapoolcagedirectory.com">hello@floridapoolcagedirectory.com</a>.</p>
+      <button type="submit" class="btn btn-primary quote-submit">Open Pre-Filled Quote Email</button>
+      <div class="quote-status" id="quote-jackson-status" role="status" aria-live="polite" hidden></div>
+      <noscript><p class="small quote-noscript">This form needs JavaScript to build your email. You can also email your request directly to <a href="mailto:hello@floridapoolcagedirectory.com">hello@floridapoolcagedirectory.com</a>.</p></noscript>
+      <p class="small muted quote-fallback">Prefer to write it yourself? Send your request directly to <a href="mailto:hello@floridapoolcagedirectory.com">hello@floridapoolcagedirectory.com</a>.</p>
     </form>
   </div>
 </div></section>

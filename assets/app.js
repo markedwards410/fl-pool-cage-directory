@@ -86,4 +86,60 @@
       '<p class="small muted" style="margin-top:.5rem"><em>Affiliate link: As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</em></p>';
   }
   if(mf){mf.addEventListener("submit",function(ev){ev.preventDefault();renderMesh();}); $("mesh-need").addEventListener("change",renderMesh); renderMesh();}
+
+  // Quote request form: build a pre-filled mailto: email locally (no third-party form service)
+  function qval(form,name){var el=form.elements[name]; return el?String(el.value||"").trim():"";}
+  function copyText(text,done,fallbackBox){
+    function fallback(){
+      var ta=fallbackBox;
+      if(ta){ta.hidden=false; ta.value=text; ta.focus(); ta.select();
+        try{ if(document.execCommand("copy")){ done("Copied!"); return; } }catch(e){}
+        done("Select the text below and copy it.");
+      } else { done("Copying isn't available in this browser."); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done("Copied!");},fallback);
+    } else { fallback(); }
+  }
+  var qforms=document.querySelectorAll("form.quote-form");
+  Array.prototype.forEach.call(qforms,function(form){
+    form.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var missing=null;
+      ["name","contact","county","service"].forEach(function(n){
+        var el=form.elements[n]; if(!el) return;
+        var ok=qval(form,n)!=="";
+        if(el.setCustomValidity) el.setCustomValidity(ok?"":"Please fill out this field.");
+        if(!ok&&!missing) missing=el;
+      });
+      if(missing){ if(form.reportValidity) form.reportValidity(); else missing.focus(); return; }
+      var to=form.getAttribute("data-quote-to");
+      var kind=form.getAttribute("data-quote-kind")||"Quote";
+      var name=qval(form,"name"), contact=qval(form,"contact"), county=qval(form,"county"), service=qval(form,"service"), details=qval(form,"details");
+      var subj=county+" "+kind+" Quote Request";
+      var body="Hello,\n\nI would like to request a free local quote.\n\n"+
+        "Name: "+name+"\n"+
+        "Contact (email or phone): "+contact+"\n"+
+        "County: "+county+"\n"+
+        "Service needed: "+service+"\n"+
+        "Project details: "+(details||"(none provided)")+"\n\n"+
+        "Thank you!";
+      var href="mailto:"+to+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+      var status=form.querySelector(".quote-status");
+      if(status){
+        status.innerHTML='<p>Your email app should open with your quote request pre-filled to <strong>'+esc(to)+'</strong>. Didn\'t open? <a class="quote-open-link" href="'+esc(href)+'">Open email link</a> or tap <strong>Copy request text</strong> below.</p>'+
+          '<div class="quote-status-actions"><button type="button" class="btn btn-primary btn-sm quote-copy">Copy request text</button><span class="quote-copy-done" aria-live="polite"></span></div>'+
+          '<textarea class="quote-copy-fallback" rows="7" readonly hidden aria-label="Quote request text"></textarea>';
+        status.hidden=false;
+        var btn=status.querySelector(".quote-copy");
+        var full="To: "+to+"\nSubject: "+subj+"\n\n"+body;
+        btn.addEventListener("click",function(){
+          copyText(full,function(msg){status.querySelector(".quote-copy-done").textContent=msg;},status.querySelector(".quote-copy-fallback"));
+        });
+      }
+      window.location.href=href;
+    });
+    form.addEventListener("input",function(ev){ if(ev.target&&ev.target.setCustomValidity) ev.target.setCustomValidity(""); });
+    form.addEventListener("change",function(ev){ if(ev.target&&ev.target.setCustomValidity) ev.target.setCustomValidity(""); });
+  });
 })();

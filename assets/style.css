@@ -125,3 +125,14 @@ fieldset.two{grid-template-columns:1fr}
 .sister .kicker{margin-bottom:4px}
 .sister-text{margin:0;font-size:1.05rem;color:var(--navy);font-weight:600}
 .sister-text a{color:var(--teal-d)}
+.quote-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;display:grid;gap:18px}
+@media(min-width:900px){.quote-card{grid-template-columns:1fr 1.5fr;padding:30px 32px}}
+.quote-form{display:grid;gap:14px}
+.quote-form input[type=text],.quote-form textarea{font:inherit;font-weight:400;padding:11px 13px;border:1.5px solid #b9cbc9;border-radius:10px;background:#fff;color:var(--ink);width:100%;min-height:44px}
+.quote-form textarea{resize:vertical;min-height:90px}
+.quote-form .two{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.quote-form .two{grid-template-columns:1fr 1fr}}
+.quote-consent{margin:0;color:var(--muted)}
+.quote-submit{justify-self:start}
+.quote-fallback{margin:0}
+

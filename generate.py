@@ -533,19 +533,6 @@ def quote_form(slug=None, name=None, heading="h2"):
 </div></section>"""
 
 
-def build_thanks():
-    body = f"""<section class="page-hero"><div class="wrap">
-<p class="kicker">Quote request</p>
-<h1>Quote Request Received &mdash; Thanks!</h1>
-<p class="lead">We received your request and will match it with local pros serving your Florida county.</p>
-<p><a class="btn btn-primary" href="/">Back to {SITE_NAME}</a></p>
-<p class="small muted">Questions? Email {CONTACT_LINK}.</p>
-</div></section>"""
-    page = layout("thanks/", "Quote Request Received", f"Thank you for your quote request to {SITE_NAME}.", body)
-    return page.replace('<meta name="viewport" content="width=device-width, initial-scale=1">',
-                        '<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex">', 1)
-
-
 def guide_cards():
     blurbs = {
         "fbc-2026": "What changes on December 31, 2026: the 6005-T5 spline-groove alloy rule, wind-load engineering, setbacks, and pool bonding within 5 ft.",
@@ -1214,7 +1201,6 @@ def main():
     write("privacy/index.html", build_privacy())
     write("terms/index.html", build_terms())
     write("disclosure/index.html", build_disclosure())
-    write("thanks/index.html", build_thanks())
     write("404.html", build_404())
     write("assets/style.css", CSS)
     write("assets/app.js", JS)

@@ -583,7 +583,7 @@ def build_index(listings, groups):
       {county_options()}
     </select>
     <button class="btn btn-primary" type="submit">Go</button>
-    <p class="small">{total} verified listings across {covered} counties &middot; <a href="#counties">browse all 67</a></p>
+    <p class="small">{total} listings across {covered} counties &middot; <a href="#counties">browse all 67</a></p>
   </form>
 </div></section>
 
@@ -648,7 +648,7 @@ def build_county_page(slug, name, region, items):
     else:
         subj = f"Free%20Listing%20Request%20-%20{name.replace(' ', '%20').replace('.', '')}%20County"
         listing_block = f"""<div class="callout callout-empty">
-    <div><h3>List Your Business Free</h3><p>We don't have verified pool cage or screen enclosure listings in {e(name)} County yet. If you rescreen, repair, or build pool cages and screen enclosures here, email {CONTACT_LINK} with your business name, website, city, and services to be added for free.</p></div>
+    <div><h3>List Your Business Free</h3><p>We don't have pool cage or screen enclosure listings in {e(name)} County yet. If you rescreen, repair, or build pool cages and screen enclosures here, email {CONTACT_LINK} with your business name, website, city, and services to be added for free.</p></div>
     <a class="btn btn-sun" href="mailto:{CONTACT}?subject={subj}">List Your Business Free</a>
   </div>"""
     nearby = ""
@@ -765,7 +765,7 @@ def legal_hero(kicker, title, lead, updated=None):
 <p class="kicker">{e(kicker)}</p>
 <h1>{e(title)}</h1>
 <p class="lead">{lead}</p>
-<p class="verified">Effective / Last updated: {updated or UPDATED}</p>
+<p class="page-updated">Effective / Last updated: {updated or UPDATED}</p>
 </div></section>"""
 
 
@@ -777,7 +777,7 @@ def build_privacy():
 
 <h2>Information we may collect</h2>
 <ul>
-  <li><strong>Emails you send us.</strong> If you email {CONTACT_LINK}, we receive your email address, anything you write, and any listing details you include (such as a business name, website, location, and services). We use this only to respond and to verify, update, correct, or remove listings.</li>
+  <li><strong>Emails you send us.</strong> If you email {CONTACT_LINK}, we receive your email address, anything you write, and any listing details you include (such as a business name, website, location, and services). We use this only to respond and to update, correct, or remove listings.</li>
   <li><strong>Basic technical logs.</strong> Our hosting provider, GitHub Pages, may automatically record basic technical information such as IP addresses, browser type, and pages requested, for security and operations, under GitHub's own privacy practices.</li>
   <li><strong>Quote requests you submit.</strong> If you use the <strong>Request Free Local Quotes</strong> form on our homepage or a county page, the quote form runs locally in your browser and opens a pre-filled email in your own email app, addressed to {CONTACT_LINK}. No third-party form processor receives your data. Nothing reaches us unless you choose to send that email; if you do, we receive the name, email address or phone number, Florida county, service needed, and any project details you entered (plus your email address, which your email app includes as the sender).</li>
   <li><strong>No analytics.</strong> We do not currently use analytics trackers.</li>
@@ -918,7 +918,7 @@ a{color:var(--teal-d)}a:hover{color:var(--navy)}
 .section{padding:42px 0}.section-alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .section[id],section[id]{scroll-margin-top:76px}
 .page-hero{background:linear-gradient(160deg,#e6f5f2,#f6f8f8);padding:36px 0 28px;border-bottom:1px solid var(--line)}
-.verified{display:inline-block;margin:6px 0 0;font-size:.85rem;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.page-updated{display:inline-block;margin:6px 0 0;font-size:.85rem;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .tool{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
 .section-alt .tool{background:var(--bg)}
 .tool-head p:last-child{color:var(--muted);max-width:70ch}

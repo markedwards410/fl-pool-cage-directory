@@ -376,14 +376,17 @@ def listing_card(item, page_slug):
     if home != page_slug:
         serves = f'<span class="badge badge-muted">Based in {e(COUNTY_NAMES.get(home, home))} County</span>'
     chips = "".join(f"<li>{e(s)}</li>" for s in item.get("services", []))
-    city = item["city"]
-    meta = [f'<span>{e(city)}</span>' if "County" in city or "area" in city else f'<span>{e(city)}, FL</span>']
+    city = (item.get("city") or "").strip()
+    if not city:
+        meta = [f'<span>{e(COUNTY_NAMES.get(item["county"], item["county"]))} County</span>']
+    else:
+        meta = [f'<span>{e(city)}</span>' if "County" in city or "area" in city else f'<span>{e(city)}, FL</span>']
     if item.get("phone"):
         tel = "".join(ch for ch in item["phone"] if ch.isdigit())
         meta.append(f'<a href="tel:{tel}">{e(item["phone"])}</a>')
     lic = item.get("license", "")
     if lic:
-        meta.append(f"<span>License shown on its site: {e(lic)}</span>")
+        meta.append(f"<span>License # (as listed on company site): {e(lic)}</span>")
     search = e(" ".join([item["name"], item["city"], " ".join(item.get("services", [])), item.get("summary", "")]).lower())
     return f"""<article class="card listing" data-search="{search}">
   <div class="card-top"><span class="badge">{e(COUNTY_NAMES.get(home, home))} County</span>{serves}</div>
@@ -1210,7 +1213,7 @@ def main():
     paths = ["", "counties/", "guides/", "privacy/", "terms/", "disclosure/"]
     paths += [f"counties/{slug}/" for slug, _, _ in COUNTIES]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join(f"  <url><loc>{html.escape(BASE_URL + p)}</loc></url>\n" for p in paths) + "</urlset>\n")
+               + "".join(f"  <url><loc>{html.escape(BASE_URL + p)}</loc><lastmod>2026-12-29</lastmod></url>\n" for p in paths) + "</urlset>\n")
     write("sitemap.xml", sitemap)
     write("llms.txt", build_llms_txt(listings, groups))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}sitemap.xml\n")
